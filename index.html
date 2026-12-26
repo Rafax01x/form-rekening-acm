@@ -170,6 +170,17 @@ $("formRek").addEventListener("submit", async e=>{
     m.textContent="Nomor rekening tidak valid. Isi dengan angka saja (8-20 digit).";
     m.className="msg err"; btn.disabled=false; btn.textContent="Kirim Data"; return;
   }
+  const yakin=confirm(
+    "Apakah data yang akan Anda kirim sudah benar?\n\n"+
+    "Nama Karyawan: "+body.nama+"\n"+
+    "Bank: "+body.bank+"\n"+
+    "No. Rekening: "+body.no_rek+"\n"+
+    "Atas Nama Rekening: "+body.atas_nama+"\n\n"+
+    "Tekan OK untuk mengirim, atau Batal untuk memeriksa kembali.");
+  if(!yakin){
+    m.textContent="Pengiriman dibatalkan. Silakan periksa kembali data Anda.";
+    m.className="msg err"; btn.disabled=false; btn.textContent="Kirim Data"; return;
+  }
   try{
     const cek=await (await fetch(SCRIPT_URL+"?cek=1&bank="+encodeURIComponent(body.bank)+
       "&no_rek="+encodeURIComponent(body.no_rek))).json();
