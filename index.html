@@ -154,6 +154,18 @@ $("formRek").addEventListener("submit", async e=>{
   const body={nama:$("nama").value.trim(),bank:$("bank").value.trim(),
     no_rek:$("noRek").value.replace(/\D/g,""),atas_nama:$("atasNama").value.trim()};
   const m=$("msg");
+  const namaLengkap=s=>{
+    const kata=s.replace(/\./g," ").split(/\s+/).filter(Boolean);
+    return kata.length>=2 && kata.every(k=>/^[A-Za-zÀ-ÿ'’-]{2,}$/.test(k));
+  };
+  if(!namaLengkap(body.nama)){
+    m.textContent="Nama karyawan harus nama lengkap, tidak boleh disingkat. Contoh: Muhammad Akbar (bukan M. Akbar).";
+    m.className="msg err"; btn.disabled=false; btn.textContent="Kirim Data"; $("nama").focus(); return;
+  }
+  if(!namaLengkap(body.atas_nama)){
+    m.textContent="Atas nama rekening harus nama lengkap, tidak boleh disingkat. Contoh: Muhammad Akbar (bukan M. Akbar).";
+    m.className="msg err"; btn.disabled=false; btn.textContent="Kirim Data"; $("atasNama").focus(); return;
+  }
   if(body.no_rek.length<8||body.no_rek.length>20){
     m.textContent="Nomor rekening tidak valid. Isi dengan angka saja (8-20 digit).";
     m.className="msg err"; btn.disabled=false; btn.textContent="Kirim Data"; return;
